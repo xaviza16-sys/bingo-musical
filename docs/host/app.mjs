@@ -1,8 +1,10 @@
-import { codeFromLocation, getRound, randomHex, readStorage, roundCode, writeStorage } from '/assets/round.mjs';
-import { makeImportedRound, readImportedRound } from '/assets/imported-round.mjs';
-import { readPlaylistCsv } from '/assets/playlist-csv.mjs';
+import { codeFromLocation, getRound, randomHex, readStorage, roundCode, writeStorage } from '../assets/round.mjs';
+import { makeImportedRound, readImportedRound } from '../assets/imported-round.mjs';
+import { readPlaylistCsv } from '../assets/playlist-csv.mjs';
 
-const publicCard = 'https://xaviza16-sys.github.io/bingo-musical/';
+const cardRoot = new URL('../', import.meta.url);
+const isLocal = ['127.0.0.1', 'localhost'].includes(cardRoot.hostname);
+const publicCard = isLocal ? 'https://xaviza16-sys.github.io/bingo-musical/' : cardRoot.href;
 const spotifyHome = 'https://open.spotify.com/';
 const summary = document.querySelector('#round-summary');
 const shareUrl = document.querySelector('#share-url');
@@ -32,7 +34,7 @@ function showLinks() {
   const source = round.imported ? ' · Playlist importada' : ' · Sorteo del catálogo';
   summary.textContent = round.songs.length + ' canciones · Partida ' + round.seed.slice(-6).toUpperCase() + source;
   shareUrl.value = publicCard + hash;
-  preview.href = '/' + hash;
+  preview.href = new URL(hash, cardRoot).href;
   showStatus(shareStatus, '');
   history.replaceState(null, '', hash);
   writeStorage(lastRoundKey, round.code);

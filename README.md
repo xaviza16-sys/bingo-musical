@@ -4,7 +4,7 @@ Cartones de 4 × 4 para jugar desde el móvil. El catálogo incluye 120 cancione
 
 ## Preparar una partida
 
-1. En esta carpeta ejecuta `node server.mjs` y abre el [panel del anfitrión](http://127.0.0.1:4173/host/).
+1. Abre el [panel del anfitrión](https://xaviza16-sys.github.io/bingo-musical/host/).
 2. Descarga el CSV de las 48 canciones sorteadas. En [Soundiiz](https://soundiiz.com/webapp), entra en **Playlists → Import Playlist**, sube el CSV y elige Spotify como destino. También puedes buscar las canciones en Spotify y añadirlas a la lista manualmente. [Ayuda para importar un CSV](https://support.soundiiz.com/hc/en-us/articles/37958924057234-How-to-Import-a-Playlist-from-a-URL-CSV-File-or-Plain-Text)
 3. Revisa la playlist en Spotify. En el panel, desmarca las canciones que no se hayan transferido o tengan una versión equivocada. Los cartones se generan a partir de las canciones que dejes seleccionadas. Haz los ajustes antes de copiar el enlace.
 4. Copia el enlace de la partida y pásaselo a los jugadores. Reproduce la playlist en la app de Spotify con el modo aleatorio normal. El modo aleatorio inteligente puede añadir canciones ajenas a la partida. [Ayuda de Spotify](https://support.spotify.com/es/article/shuffle-play/)
@@ -23,4 +23,4 @@ Abre el enlace que te envíe el anfitrión. Toca una canción para marcarla y t�
 
 ## Publicación
 
-GitHub Pages sirve la carpeta `docs/` de la rama `main`. El panel del anfitrión se ejecuta en el ordenador local. Si publicas en otro repositorio, actualiza la URL de los cartones en `host/app.mjs`. La versión y el orden del catálogo se conservan para que los enlaces existentes sigan dando los mismos cartones.
+GitHub Pages sirve la carpeta `docs/` de la rama `main`. El panel y los cartones funcionan en el navegador. Si desarrollas en local, ejecuta `node server.mjs` y abre el [panel local](http://127.0.0.1:4173/host/). La versión y el orden del catálogo se conservan para que los enlaces existentes sigan dando los mismos cartones.

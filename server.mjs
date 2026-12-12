@@ -14,8 +14,8 @@ const types = {
 
 function getFile(pathname) {
   if (pathname === '/') return './docs/index.html';
-  if (pathname === '/host/' || pathname === '/host') return './host/index.html';
-  if (pathname === '/host/app.mjs') return './host/app.mjs';
+  if (pathname === '/host/') return './docs/host/index.html';
+  if (pathname === '/host/app.mjs') return './docs/host/app.mjs';
   if (/^\/assets\/[a-z][a-z0-9-]*\.(css|mjs|webp|png)$/.test(pathname)) return './docs' + pathname;
   return null;
 }
@@ -25,6 +25,10 @@ const server = createServer(async (request, response) => {
   const file = getFile(pathname);
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+    return;
+  }
+  if (pathname === '/host') {
+    response.writeHead(308, { Location: '/host/' }).end();
     return;
   }
   if (!file) {
