@@ -9,7 +9,13 @@ Cartones de 4 × 4 para jugar desde el móvil. El catálogo incluye 120 cancione
 3. Revisa la playlist en Spotify. En el panel, desmarca las canciones que no se hayan transferido o tengan una versión equivocada. Los cartones se generan a partir de las canciones que dejes seleccionadas. Haz los ajustes antes de copiar el enlace.
 4. Copia el enlace de la partida y pásaselo a los jugadores. Reproduce la playlist en la app de Spotify con el modo aleatorio normal. El modo aleatorio inteligente puede añadir canciones ajenas a la partida. [Ayuda de Spotify](https://support.spotify.com/es/article/shuffle-play/)
 
-El panel no solicita acceso a la cuenta. La música se reproduce desde la app de Spotify. Su API y SDK no forman parte del juego. [Política de Spotify para desarrolladores](https://developer.spotify.com/policy)
+## Usar una playlist que ya tienes
+
+1. Exporta una sola playlist de Spotify como CSV con [Tune My Music](https://www.tunemymusic.com/transfer/spotify-to-file) o usa un CSV con columnas de título y artista.
+2. Selecciona el archivo en el panel y haz clic en **Cargar canciones**. El panel admite de 16 a 500 canciones distintas. El nuevo enlace de la partida lleva la selección importada a los cartones móviles. Comprueba que se copia completo si la lista es larga.
+3. Usa el campo del enlace de Spotify para abrir y reproducir esa playlist. El CSV es lo que determina qué canciones aparecen en los cartones.
+
+La música se reproduce desde la app de Spotify. El bingo funciona con los títulos y artistas que importes. [Política de Spotify para desarrolladores](https://developer.spotify.com/policy)
 
 ## Jugar
 

@@ -1,4 +1,6 @@
 import { codeFromLocation, getRound, randomHex, readStorage, roundCode, writeStorage } from '/assets/round.mjs';
+import { makeImportedRound, readImportedRound } from '/assets/imported-round.mjs';
+import { readPlaylistCsv } from '/assets/playlist-csv.mjs';
 
 const publicCard = 'https://xaviza16-sys.github.io/bingo-musical/';
 const spotifyHome = 'https://open.spotify.com/';
@@ -11,8 +13,14 @@ const tracksStatus = document.querySelector('#tracks-status');
 const spotifyUrl = document.querySelector('#spotify-url');
 const spotifyStatus = document.querySelector('#spotify-status');
 const openSpotify = document.querySelector('#open-spotify');
+const fileInput = document.querySelector('#playlist-file');
+const loadCsv = document.querySelector('#load-csv');
+const importStatus = document.querySelector('#import-status');
+const exportTools = document.querySelector('#export-tools');
+const reviewSongs = document.querySelector('#review-songs');
 const lastRoundKey = 'bingo-musical:host:last';
 let round;
+let revision = 0;
 
 function showStatus(element, message) {
   element.textContent = message;
@@ -21,7 +29,8 @@ function showStatus(element, message) {
 
 function showLinks() {
   const hash = '#r=' + round.code;
-  summary.textContent = round.songs.length + ' canciones · Partida ' + round.seed.slice(-6).toUpperCase();
+  const source = round.imported ? ' · Playlist importada' : ' · Sorteo del catálogo';
+  summary.textContent = round.songs.length + ' canciones · Partida ' + round.seed.slice(-6).toUpperCase() + source;
   shareUrl.value = publicCard + hash;
   preview.href = '/' + hash;
   showStatus(shareStatus, '');
@@ -34,45 +43,51 @@ function updateSpotify() {
   const valid = /^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?playlist\/[A-Za-z0-9]{22}\/?(?:\?[^#]*)?(?:#.*)?$/i.test(value);
   openSpotify.href = valid ? value : spotifyHome;
   openSpotify.textContent = valid ? 'Abrir playlist en Spotify ↗' : 'Abrir Spotify ↗';
-  writeStorage('bingo-musical:host:playlist:' + round.seed, valid ? value : '');
+  if (round) writeStorage('bingo-musical:host:playlist:' + round.seed, valid ? value : '');
   showStatus(spotifyStatus, value && !valid ? 'Pega el enlace de una playlist de open.spotify.com.' : '');
 }
 
-function renderRound(code) {
-  round = getRound(code) ?? getRound(roundCode(randomHex(4)));
+function renderRound(nextRound, playbackUrl) {
+  round = nextRound;
+  exportTools.hidden = round.imported === true;
+  reviewSongs.hidden = round.imported === true;
   showLinks();
   showStatus(tracksStatus, '');
-  spotifyUrl.value = readStorage('bingo-musical:host:playlist:' + round.seed) || '';
+  spotifyUrl.value = playbackUrl ?? readStorage('bingo-musical:host:playlist:' + round.seed) ?? '';
   updateSpotify();
 
   const entries = round.ordered.map((song, index) => {
     const row = document.createElement('li');
     row.className = 'track-row';
 
-    const label = document.createElement('label');
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = !round.excluded.has(index);
-    checkbox.addEventListener('change', () => {
-      const excluded = new Set(round.excluded);
-      if (checkbox.checked) excluded.delete(index);
-      else excluded.add(index);
-      const updated = getRound(roundCode(round.seed, excluded));
-      if (!updated) {
-        checkbox.checked = true;
-        showStatus(tracksStatus, 'Deben quedar al menos dos canciones de ' + song.scene.toLowerCase() + ' de los ' + song.decade + '.');
-        return;
-      }
-      round = updated;
-      showStatus(tracksStatus, '');
-      showLinks();
-    });
+    const label = document.createElement(round.imported ? 'span' : 'label');
+    label.className = 'track-title';
+    if (!round.imported) {
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = !round.excluded.has(index);
+      checkbox.addEventListener('change', () => {
+        const excluded = new Set(round.excluded);
+        if (checkbox.checked) excluded.delete(index);
+        else excluded.add(index);
+        const updated = getRound(roundCode(round.seed, excluded));
+        if (!updated) {
+          checkbox.checked = true;
+          showStatus(tracksStatus, 'Deben quedar al menos dos canciones de ' + song.scene.toLowerCase() + ' de los ' + song.decade + '.');
+          return;
+        }
+        round = updated;
+        showStatus(tracksStatus, '');
+        showLinks();
+      });
+      label.append(checkbox);
+    }
 
     const text = document.createElement('span');
     const artist = document.createElement('small');
     artist.textContent = song.artist;
     text.append(song.title, artist);
-    label.append(checkbox, text);
+    label.append(text);
 
     const search = document.createElement('a');
     search.textContent = 'Buscar ↗';
@@ -86,6 +101,36 @@ function renderRound(code) {
   tracks.replaceChildren(...entries);
 }
 
+async function loadRound(code) {
+  const request = ++revision;
+  const nextRound = code?.startsWith('2.') ? await readImportedRound(code) : getRound(code);
+  if (request !== revision) return;
+  showStatus(importStatus, '');
+  renderRound(nextRound ?? getRound(roundCode(randomHex(4))));
+}
+
+document.querySelector('#playlist-import').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const [file] = fileInput.files;
+  if (!file) return;
+  const request = ++revision;
+  loadCsv.disabled = true;
+  showStatus(importStatus, 'Cargando canciones…');
+  try {
+    if (file.size > 2000000) throw new Error('El CSV supera los 2 MB.');
+    const { entries, ignored } = readPlaylistCsv(await file.text());
+    const imported = await makeImportedRound(entries);
+    if (request !== revision) return;
+    renderRound(imported, spotifyUrl.value);
+    const skipped = ignored ? ' Se omitieron ' + ignored + ' filas duplicadas o sin un título y artista válidos.' : '';
+    showStatus(importStatus, entries.length + ' canciones cargadas. Ya puedes copiar el nuevo enlace.' + skipped);
+  } catch (error) {
+    if (request === revision) showStatus(importStatus, error.message);
+  } finally {
+    loadCsv.disabled = false;
+  }
+});
+
 function downloadPlaylist() {
   const quote = (value) => '"' + value.replaceAll('"', '""') + '"';
   const rows = round.songs.map((song) => [quote(song.title), quote(song.artist)].join(','));
@@ -98,7 +143,7 @@ function downloadPlaylist() {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-document.querySelector('#new-round').addEventListener('click', () => renderRound(null));
+document.querySelector('#new-round').addEventListener('click', () => loadRound(null));
 document.querySelector('#download').addEventListener('click', downloadPlaylist);
 spotifyUrl.addEventListener('input', updateSpotify);
 document.querySelector('#copy').addEventListener('click', async () => {
@@ -110,5 +155,5 @@ document.querySelector('#copy').addEventListener('click', async () => {
     showStatus(shareStatus, 'Copia el enlace seleccionado.');
   }
 });
-window.addEventListener('hashchange', () => renderRound(codeFromLocation()));
-renderRound(codeFromLocation() ?? readStorage(lastRoundKey));
+window.addEventListener('hashchange', () => loadRound(codeFromLocation()));
+loadRound(codeFromLocation() ?? readStorage(lastRoundKey));

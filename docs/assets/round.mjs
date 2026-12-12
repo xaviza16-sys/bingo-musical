@@ -61,6 +61,7 @@ export function getRound(code) {
 
 export function getCard(round, player) {
   const random = randomSource(round.seed + '/' + player);
+  if (round.imported) return shuffle(round.songs, random).slice(0, cardSize);
   const groups = Array.from({ length: groupCount }, (_, group) =>
     shuffle(round.songs.filter((song) => song.group === group), random).slice(0, cardPerGroup),
   );

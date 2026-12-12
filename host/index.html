@@ -14,7 +14,7 @@
       <span class="record-icon" aria-hidden="true"></span>
       Bingo musical
     </a>
-    <button class="action" id="new-round" type="button">Sortear otra partida</button>
+    <button class="action" id="new-round" type="button">Sortear del catálogo</button>
   </header>
 
   <main class="shell">
@@ -25,14 +25,27 @@
 
     <div class="host-tools">
       <section class="panel" aria-labelledby="playlist-title">
-        <h2 id="playlist-title">Playlist para Spotify</h2>
-        <p>Descarga la lista, impórtala con Soundiiz y comprueba qué canciones se han añadido. Reproduce la playlist en Spotify con el modo aleatorio normal.</p>
-        <div class="actions">
-          <button type="button" class="action primary" id="download">Descargar CSV</button>
-          <a class="action" href="https://soundiiz.com/webapp" target="_blank" rel="noopener">Abrir Soundiiz ↗</a>
+        <h2 id="playlist-title">Playlist de la partida</h2>
+        <p>Si ya tienes una playlist, importa su CSV para usar sus canciones en los cartones.</p>
+        <form id="playlist-import">
+          <label for="playlist-file">Archivo CSV con título y artista</label>
+          <input id="playlist-file" type="file" accept=".csv,text/csv" required>
+          <div class="actions">
+            <button type="submit" class="action primary" id="load-csv">Cargar canciones</button>
+            <a class="action" href="https://www.tunemymusic.com/transfer/spotify-to-file" target="_blank" rel="noopener">Exportar de Spotify ↗</a>
+          </div>
+          <p id="import-status" class="feedback" role="status" hidden></p>
+        </form>
+        <div id="export-tools">
+          <p>Para crear una playlist con el sorteo, descarga el CSV e impórtalo en Spotify con Soundiiz.</p>
+          <div class="actions">
+            <button type="button" class="action" id="download">Descargar CSV del sorteo</button>
+            <a class="action" href="https://soundiiz.com/webapp" target="_blank" rel="noopener">Abrir Soundiiz ↗</a>
+          </div>
         </div>
-        <label for="spotify-url">Enlace de tu playlist (opcional)</label>
-        <input id="spotify-url" type="url" autocomplete="off" placeholder="https://open.spotify.com/playlist/…">
+        <label for="spotify-url">Enlace de Spotify para abrir el reproductor</label>
+        <input id="spotify-url" type="url" autocomplete="off" placeholder="https://open.spotify.com/playlist/…" aria-describedby="spotify-note">
+        <p class="feedback" id="spotify-note">Reproduce esta playlist en Spotify con el modo aleatorio normal.</p>
         <div class="actions">
           <a class="action" id="open-spotify" href="https://open.spotify.com/" target="_blank" rel="noopener">Abrir Spotify ↗</a>
         </div>
@@ -41,7 +54,8 @@
 
       <section class="panel" aria-labelledby="share-title">
         <h2 id="share-title">Enlace para jugadores</h2>
-        <p>Antes de compartirlo, desmarca abajo cualquier canción que falte en Spotify. Cada móvil recibirá un cartón de 16 canciones de esta selección.</p>
+        <p>Cada móvil recibirá un cartón de 16 canciones de esta selección.</p>
+        <p id="review-songs">Antes de compartirlo, desmarca abajo cualquier canción del sorteo que falte en Spotify.</p>
         <label for="share-url">Enlace de la partida</label>
         <input id="share-url" type="url" readonly>
         <div class="actions">

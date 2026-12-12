@@ -263,15 +263,17 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
   min-height: 49px;
   border-top: 1px solid var(--line);
 }
-.track-row label {
+.track-title {
   display: inline-flex;
   align-items: center;
   min-height: 46px;
   gap: 9px;
   margin: 0;
   font-weight: 460;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.track-row label small { display: block; color: var(--muted); }
+.track-row small { display: block; color: var(--muted); }
 .track-row input { width: 16px; height: 16px; margin: 0; flex: 0 0 16px; accent-color: var(--accent); }
 .track-row > a { flex-shrink: 0; font-size: .75rem; }
 

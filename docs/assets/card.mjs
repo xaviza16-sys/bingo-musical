@@ -1,6 +1,7 @@
 import {
   cardSize, codeFromLocation, demoCode, getCard, getRound, randomHex, readStorage, writeStorage,
 } from './round.mjs';
+import { readImportedRound } from './imported-round.mjs';
 
 const board = document.querySelector('#board');
 const section = document.querySelector('#card-section');
@@ -23,9 +24,10 @@ function getSavedMarks(key, card) {
   }
 }
 
-function render() {
+async function render() {
   const code = codeFromLocation();
-  const round = getRound(code ?? demoCode);
+  const round = code?.startsWith('2.') ? await readImportedRound(code) : getRound(code ?? demoCode);
+  if (code !== codeFromLocation()) return;
   error.hidden = Boolean(round);
   section.hidden = !round;
   roundLabel.hidden = !round;
