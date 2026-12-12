@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e9">
+  <meta name="description" content="Tu cartón de bingo musical. Pop y rock español y éxitos internacionales desde los 90 hasta hoy.">
+  <title>Tu cartón · Bingo musical</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/card.mjs"></script>
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="wordmark" href="./" aria-label="Bingo musical, inicio">
+      <span class="record-icon" aria-hidden="true"></span>
+      Bingo musical
+    </a>
+    <span class="round-label" id="round-label" hidden></span>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Pop, rock y hits · De los 90 a hoy</p>
+        <h1 id="page-title">Tu cartón<span>.</span></h1>
+        <p>Cuando suene una canción, tócala para marcarla. Tócala otra vez para desmarcarla.</p>
+      </div>
+    </section>
+
+    <noscript><p class="notice">Activa JavaScript en tu navegador para generar y marcar tu cartón.</p></noscript>
+    <p class="notice" id="link-error" role="alert" hidden>Este enlace de partida no es válido. Pide al anfitrión que te envíe el enlace de nuevo.</p>
+    <section class="card-section" id="card-section" aria-labelledby="board-title" hidden>
+      <div class="board-heading">
+        <div>
+          <h2 id="board-title">Tus canciones</h2>
+          <p>16 canciones · 4 × 4</p>
+        </div>
+        <div class="board-progress">
+          <p id="count" aria-live="polite"></p>
+          <progress id="progress" max="16" value="0" aria-label="Canciones marcadas"></progress>
+        </div>
+      </div>
+      <div class="board" id="board"></div>
+      <p class="notice bingo-message" id="bingo-message" role="status" hidden>¡Bingo! Has marcado las 16 canciones.</p>
+    </section>
+  </main>
+</body>
+</html>

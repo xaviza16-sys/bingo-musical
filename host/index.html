@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anfitrión · Bingo musical</title>
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/host/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="wordmark" href="/host/" aria-label="Bingo musical, anfitrión">
+      <span class="record-icon" aria-hidden="true"></span>
+      Bingo musical
+    </a>
+    <button class="action" id="new-round" type="button">Sortear otra partida</button>
+  </header>
+
+  <main class="shell">
+    <div class="host-intro">
+      <h1>Prepara la partida</h1>
+      <p id="round-summary"></p>
+    </div>
+
+    <div class="host-tools">
+      <section class="panel" aria-labelledby="playlist-title">
+        <h2 id="playlist-title">Playlist para Spotify</h2>
+        <p>Descarga la lista, impórtala con Soundiiz y comprueba qué canciones se han añadido. Reproduce la playlist en Spotify con el modo aleatorio normal.</p>
+        <div class="actions">
+          <button type="button" class="action primary" id="download">Descargar CSV</button>
+          <a class="action" href="https://soundiiz.com/webapp" target="_blank" rel="noopener">Abrir Soundiiz ↗</a>
+        </div>
+        <label for="spotify-url">Enlace de tu playlist (opcional)</label>
+        <input id="spotify-url" type="url" autocomplete="off" placeholder="https://open.spotify.com/playlist/…">
+        <div class="actions">
+          <a class="action" id="open-spotify" href="https://open.spotify.com/" target="_blank" rel="noopener">Abrir Spotify ↗</a>
+        </div>
+        <p id="spotify-status" class="feedback" role="status" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="share-title">
+        <h2 id="share-title">Enlace para jugadores</h2>
+        <p>Antes de compartirlo, desmarca abajo cualquier canción que falte en Spotify. Cada móvil recibirá un cartón de 16 canciones de esta selección.</p>
+        <label for="share-url">Enlace de la partida</label>
+        <input id="share-url" type="url" readonly>
+        <div class="actions">
+          <button class="action primary" id="copy" type="button">Copiar enlace</button>
+          <a class="action" id="preview" href="/" target="_blank" rel="noopener">Probar cartón ↗</a>
+        </div>
+        <p id="share-status" class="feedback" role="status" hidden></p>
+      </section>
+    </div>
+
+    <section class="panel track-panel" aria-labelledby="tracks-title">
+      <h2 id="tracks-title">Canciones de la partida</h2>
+      <p id="tracks-status" class="feedback" role="status" hidden></p>
+      <ul class="track-list" id="tracks"></ul>
+    </section>
+  </main>
+</body>
+</html>
